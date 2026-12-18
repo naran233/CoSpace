@@ -1,0 +1,6 @@
+.notify-item { display:flex; gap:16rpx; padding:22rpx 0; border-bottom:2rpx solid #f0f2f6; }
+.notify-item:last-child { border-bottom:none; }
+.notify-item.read { opacity:.66; }
+.dot { width:14rpx; height:14rpx; border-radius:50%; background:#e5484d; margin-top:12rpx; flex-shrink:0; }
+.dot.gray { background:#cfd6e0; }
+.notify-content { font-size:27rpx; color:#263143; line-height:1.6; margin:10rpx 0 4rpx; }

@@ -1,0 +1,66 @@
+.tip-card { background:#fff8e8; color:#9a6b12; font-size:24rpx; }
+.member-card { padding:24rpx; }
+.member-card.disabled { opacity:.62; }
+.member-card .avatar.lg { width:84rpx; height:84rpx; font-size:38rpx; }
+.m-info { margin-left:18rpx; min-width:0; }
+.m-name { font-size:30rpx; font-weight:600; }
+.m-name .tag { margin-left:12rpx; }
+.m-stats { display:flex; margin-top:18rpx; padding:14rpx 0; border-top:2rpx solid #f0f2f6; border-bottom:2rpx solid #f0f2f6; }
+.m-stats > view { flex:1; text-align:center; }
+.m-num { display:block; font-size:30rpx; font-weight:600; color:#3b6ef5; }
+.m-label { font-size:21rpx; color:#9aa4b2; }
+.m-projects { margin-top:14rpx; display:flex; align-items:center; gap:10rpx; flex-wrap:wrap; }
+.project-card { padding:24rpx; }
+.mask { position:fixed; top:0; right:0; bottom:0; left:0; background:rgba(15,23,42,.45); z-index:50; display:flex; align-items:flex-end; }
+.sheet { width:100%; background:#fff; border-radius:28rpx 28rpx 0 0; padding:32rpx 28rpx calc(32rpx + env(safe-area-inset-bottom)); max-height:82vh; overflow-y:auto; }
+.field-label { font-size:23rpx; color:#6b7688; margin:16rpx 0 8rpx; }
+.picker { line-height:1.6; }
+.pick-row { display:flex; align-items:center; padding:16rpx 0; border-bottom:2rpx solid #f0f2f6; }
+.check { width:42rpx; height:42rpx; line-height:42rpx; text-align:center; border-radius:50%; border:2rpx solid #cfd6e0; color:#fff; font-size:24rpx; }
+.check.on { background:#3b6ef5; border-color:#3b6ef5; }
+.block { width:100%; }
+.team-card { padding:24rpx; }
+.team-acts { display:flex; flex-wrap:wrap; gap:14rpx; margin-top:18rpx; }
+.team-act { padding:10rpx 22rpx; border-radius:999rpx; background:#f2f5fa; color:#3b6ef5; font-size:24rpx; }
+.team-act.danger { background:#fdeaea; color:#e5484d; }
+
+/* V5.3 工作明细入口与弹层 */
+.m-work { display:flex; align-items:center; justify-content:space-between; margin-top:14rpx; padding-top:14rpx; border-top:2rpx solid #f0f2f6; color:#3b6ef5; font-size:25rpx; }
+.m-work-arrow { color:#b6bfcc; font-size:32rpx; line-height:1; }
+.work-sheet { max-height:88vh; }
+.work-head { display:flex; align-items:center; margin-bottom:18rpx; }
+.work-head .avatar.lg { width:84rpx; height:84rpx; font-size:36rpx; }
+.work-summary { display:flex; gap:12rpx; margin-bottom:16rpx; }
+.ws-item { flex:1; background:#f7f9fc; border-radius:14rpx; padding:16rpx 0; text-align:center; }
+.ws-num { display:block; font-size:38rpx; font-weight:700; color:#3b6ef5; line-height:1.2; }
+.ws-label { font-size:21rpx; color:#8a94a6; }
+.work-bar { height:14rpx; background:#eef1f6; border-radius:999rpx; overflow:hidden; margin-bottom:8rpx; }
+.work-bar-fill { height:100%; background:linear-gradient(90deg,#3b6ef5,#5b8cff); border-radius:999rpx; }
+.work-proj { padding:22rpx; margin-bottom:16rpx; box-shadow:none; border:2rpx solid #eef1f6; }
+.wp-name { font-size:28rpx; font-weight:600; color:#263143; }
+.wg-title { font-size:22rpx; color:#8a94a6; margin:10rpx 0 4rpx; }
+.wg-title.done { color:#1aa874; }
+.work-task { padding:10rpx 0; border-bottom:2rpx dashed #eef1f6; }
+.work-task:last-child { border-bottom:none; }
+.work-task .wt-title { font-size:26rpx; color:#263143; line-height:1.5; }
+.work-task .wt-meta { font-size:21rpx; color:#8a94a6; margin-top:4rpx; }
+.work-task.done .wt-title { color:#8a94a6; text-decoration:line-through; }
+
+/* ===== V5.4 多级权限 / 分工 / 名片点击 ===== */
+.mem-search-card { padding: 16rpx 20rpx; }
+.mem-search-card .field { margin-bottom: 0; }
+.member-card.clickable { transition: transform .12s; }
+.member-card.clickable:active { transform: scale(.99); }
+.m-duty { font-size: 22rpx; color: #3b6ef5; margin-top: 6rpx; }
+/* 名片操作按钮平铺展示（替代 ··· 菜单） */
+.m-acts { display:flex; align-items:center; flex-wrap:wrap; gap:14rpx; margin-top:16rpx; padding-top:16rpx; border-top:2rpx solid #f0f2f6; }
+.m-act { display:inline-flex; align-items:center; justify-content:center; padding:10rpx 26rpx; border-radius:999rpx; background:#f0f4ff; border:2rpx solid #cddcff; color:#3b6ef5; font-size:24rpx; font-weight:500; line-height:1.4; }
+.m-act:active { background:#dbe6ff; }
+.m-act.danger { background:#fdeeee; border-color:#ffd0d0; color:#e5484d; }
+.m-act.danger:active { background:#fbdcdc; }
+.m-work-hint { display:flex; align-items:center; justify-content:flex-end; gap:6rpx; margin-top:12rpx; padding-top:12rpx; border-top:2rpx solid #f0f2f6; color:#9aa5b5; font-size:22rpx; }
+.m-work-arrow { color:#b6bfcc; font-size:28rpx; line-height:1; }
+.proj-acts { display:flex; gap:10rpx; flex-wrap:wrap; justify-content:flex-end; }
+.proj-roles { display:flex; gap:10rpx; flex-wrap:wrap; margin-top:12rpx; }
+.pick-row.locked { opacity:.85; }
+.check.star { background:#f0a020; border-color:#f0a020; color:#fff; font-size:20rpx; }

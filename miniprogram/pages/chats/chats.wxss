@@ -1,0 +1,32 @@
+.chat-list { padding:8rpx 20rpx; }
+.chat-item { display:flex; align-items:center; gap:18rpx; padding:22rpx 0; border-bottom:2rpx solid #f0f2f6; }
+.chat-item:last-child { border-bottom:none; }
+.chat-body { min-width:0; }
+.chat-name { font-size:29rpx; font-weight:600; color:#263143; }
+.chat-kind { margin-left:8rpx; font-weight:400; }
+.chat-time { font-size:21rpx; color:#9aa4b2; margin-left:12rpx; }
+.chat-preview { font-size:24rpx; color:#8a94a6; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:520rpx; }
+.tip { text-align:center; font-size:21rpx; color:#a8b0bd; margin-top:20rpx; }
+.mask { position:fixed; left:0; top:0; right:0; bottom:0; background:rgba(15,23,42,.45); z-index:50; display:flex; align-items:flex-end; }
+.block { width:100%; }
+
+/* V5.3 发起会话面板 */
+.new-sheet { width:100%; background:#fff; border-radius:28rpx 28rpx 0 0; padding:32rpx 28rpx calc(32rpx + env(safe-area-inset-bottom)); max-height:86vh; overflow-y:auto; box-sizing:border-box; }
+.nc-tabs { display:flex; background:#f1f4fa; border-radius:12rpx; padding:6rpx; margin-bottom:16rpx; }
+.nc-tab { flex:1; text-align:center; padding:14rpx 0; font-size:26rpx; color:#6b7688; border-radius:9rpx; }
+.nc-tab.on { background:#fff; color:#3b6ef5; font-weight:600; box-shadow:0 2rpx 8rpx rgba(20,40,90,.08); }
+.new-hint { font-size:22rpx; color:#8a94a6; line-height:1.6; margin:8rpx 0; }
+.field-label { font-size:23rpx; color:#6b7688; margin:12rpx 0 8rpx; }
+.chips { display:flex; flex-wrap:wrap; gap:10rpx; margin:12rpx 0; }
+.sel-chip { background:#eaf0ff; color:#3b6ef5; border:2rpx solid #b9cdff; border-radius:999rpx; padding:6rpx 18rpx; font-size:23rpx; }
+.nc-tools { display:flex; align-items:center; gap:14rpx; margin:14rpx 0 10rpx; }
+.nc-search { flex:1; padding:14rpx 18rpx; border:2rpx solid #e5e9f0; border-radius:10rpx; font-size:25rpx; background:#fafbfd; }
+.nc-link { color:#3b6ef5; font-size:24rpx; padding:0 4rpx; }
+.nc-list { max-height:50vh; }
+.nc-row { display:flex; align-items:center; gap:14rpx; padding:16rpx 0; border-bottom:2rpx solid #f0f2f6; }
+.nc-check { width:40rpx; height:40rpx; line-height:40rpx; text-align:center; border-radius:50%; border:2rpx solid #cfd6e0; color:transparent; font-size:24rpx; flex:none; box-sizing:border-box; }
+.nc-check.on { background:#3b6ef5; border-color:#3b6ef5; color:#fff; }
+.nc-info { min-width:0; margin-left:4rpx; }
+.nc-name { font-size:27rpx; font-weight:600; color:#263143; display:flex; align-items:center; flex-wrap:wrap; gap:8rpx; }
+.nc-name .tag { font-weight:400; }
+.nc-row .avatar { width:60rpx; height:60rpx; font-size:28rpx; }

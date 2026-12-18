@@ -1,0 +1,229 @@
+<view class="page">
+  <view class="page-head">
+    <view><view class="h-title">团队与项目成员</view><view class="h-sub">{{team ? team.name : '暂未加入团队'}} · 共 {{stats.total}} 人 · {{stats.admins}} 管理员 · {{stats.online}} 在线</view></view>
+    <button wx:if="{{isSuper}}" class="btn-primary" size="mini" bindtap="goAdmin">⚙ 超管控制台</button>
+  </view>
+
+  <view class="card team-card">
+    <view class="row between">
+      <view class="grow">
+        <view class="m-name">{{team ? team.name : '暂未加入团队'}} <text class="tag tag-orange">{{roleLabel}}</text></view>
+        <view class="item-meta">{{team.desc || '暂无团队简介'}} · {{team.memberCount || 0}} 位成员 · {{team.projectCount || 0}} 个项目</view>
+      </view>
+    </view>
+    <view class="team-acts">
+      <picker wx:if="{{teams.length > 1}}" mode="selector" range="{{teamNames}}" value="{{teamIndex}}" bindchange="onSwitchTeam">
+        <view class="team-act">⇄ 切换团队</view>
+      </picker>
+      <view class="team-act" bindtap="openTeamCreate">＋ 新建团队</view>
+      <view wx:if="{{canManageTeam}}" class="team-act" bindtap="openTeamEdit">✎ 改团队信息</view>
+      <view wx:if="{{canManageTeam}}" class="team-act" bindtap="addTeamMember">＋ 添加成员</view>
+      <view wx:if="{{canSetTeamAdmin}}" class="team-act danger" bindtap="deleteTeam">删除团队</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!canManageTeam && !isSuper}}" class="card tip-card">ℹ 只有团队负责人与管理员可以添加/移出成员、设置分工、创建项目与分配成员。你可以新建自己的团队成为负责人；账号治理仅超级管理员可操作。</view>
+  <view wx:elif="{{!canManageTeam && isSuper}}" class="card tip-card">ℹ 你是超级管理员：全站账号治理与全部团队总览请在右上角「⚙ 超管控制台」中操作；成员页用于管理当前团队的成员、分工与项目。</view>
+  <view wx:elif="{{!isSuper}}" class="card tip-card">ℹ 你是当前团队的{{roleLabel}}：可管理本团队成员、分工、项目与内容；团队管理员的任免与删除团队仅团队负责人或超级管理员可操作。</view>
+
+  <view class="stat-grid">
+    <view class="stat-item"><text class="stat-num">{{stats.total}}</text><text class="stat-label">团队成员</text></view>
+    <view class="stat-item"><text class="stat-num" style="color:#a855f7">{{stats.admins}}</text><text class="stat-label">管理角色</text></view>
+    <view class="stat-item"><text class="stat-num" style="color:#1aa874">{{stats.online}}</text><text class="stat-label">在线</text></view>
+  </view>
+
+  <view class="seg" style="margin-bottom:20rpx">
+    <view class="seg-item {{tab==='members'?'active':''}}" data-tab="members" bindtap="switchTab">成员管理</view>
+    <view class="seg-item {{tab==='projects'?'active':''}}" data-tab="projects" bindtap="switchTab">项目分配</view>
+  </view>
+
+  <block wx:if="{{tab==='members'}}">
+    <view class="card mem-search-card">
+      <input class="field" value="{{memQuery}}" bindinput="onMemSearch" placeholder="搜索成员姓名 / 账号 / 分工" />
+      <view class="muted" style="margin-top:10rpx">点击成员名片或头像，查看 TA 在本团队内的工作明细（按项目分类）</view>
+    </view>
+    <view wx:for="{{rowsView}}" wx:key="uid" class="card member-card clickable {{item.status==='停用'?'disabled':''}}" data-id="{{item.uid}}" bindtap="openWork">
+      <view class="row">
+        <view class="avatar lg" style="background:{{item.color}}">{{item.letter}}</view>
+        <view class="grow m-info">
+          <view class="row between">
+            <text class="m-name">{{item.name}} <text class="tag {{item.roleTagClass}}">{{item.roleLabel}}</text></text>
+            <text wx:if="{{item.online}}" class="tag tag-green">● 在线</text>
+          </view>
+          <view class="item-meta">{{item.account}} · {{item.title || '未填写岗位'}} · 加入 {{item.created_at}}</view>
+          <view class="m-duty">分工：{{item.duty || '未设置'}}</view>
+          <view wx:if="{{item.status==='停用'}}" class="tag tag-red" style="margin-top:8rpx;display:inline-block">已停用</view>
+        </view>
+      </view>
+      <view wx:if="{{item.canDuty || item.canSetAdmin || item.canKick}}" class="m-acts">
+        <view wx:if="{{item.canDuty}}" class="m-act" data-id="{{item.uid}}" catchtap="editDutyTap">{{item.duty ? '✎ 改分工' : '＋ 设分工'}}</view>
+        <view wx:if="{{item.canSetAdmin}}" class="m-act" data-id="{{item.uid}}" catchtap="toggleAdminTap">{{item.teamRole==='admin' ? '撤销管理员' : '设为管理员'}}</view>
+        <view wx:if="{{item.canKick}}" class="m-act danger" data-id="{{item.uid}}" catchtap="kickTap">移出团队</view>
+      </view>
+      <view class="m-stats">
+        <view><text class="m-num">{{item.taskCount}}</text><text class="m-label">任务</text></view>
+        <view><text class="m-num">{{item.doneTaskCount}}</text><text class="m-label">完成</text></view>
+        <view><text class="m-num">{{item.docCount}}</text><text class="m-label">文档</text></view>
+        <view><text class="m-num">{{item.postCount}}</text><text class="m-label">动态</text></view>
+      </view>
+      <view class="m-projects"><text class="m-label">参与项目：</text><text wx:for="{{item.projectNames}}" wx:for-item="pn" wx:key="*this" class="tag tag-blue">{{pn}}</text><text wx:if="{{!item.projectNames.length}}" class="muted">暂无</text></view>
+      <view class="m-work-hint"><text>点击名片查看 TA 的工作明细（按项目）</text><text class="m-work-arrow">›</text></view>
+    </view>
+    <view wx:if="{{!rowsView.length}}" class="empty">{{memQuery ? '没有匹配的成员' : '暂无团队成员'}}</view>
+  </block>
+
+  <block wx:else>
+    <view class="row between" style="margin-bottom:16rpx">
+      <text class="muted">共 {{projects.length}} 个项目 · 项目管理员可管理项目成员与任务</text>
+      <button wx:if="{{canManageTeam}}" class="btn-ghost" size="mini" bindtap="newProject">＋ 新建项目</button>
+    </view>
+    <view wx:for="{{projects}}" wx:key="project_id" class="card project-card">
+      <view class="row between">
+        <view class="grow">
+          <view class="m-name">{{item.name}} <text class="tag {{item.status==='进行中'?'tag-green':'tag-gray'}}">{{item.status}}</text></view>
+          <view class="item-meta">负责人：{{item.creatorName || '—'}} · {{item.memberNames.length}} 位成员</view>
+        </view>
+        <view class="proj-acts">
+          <button wx:if="{{item.canAssign}}" class="btn-ghost" size="mini" data-id="{{item.project_id}}" bindtap="assignMembers">分配成员</button>
+          <button wx:if="{{item.canAdmin}}" class="btn-ghost" size="mini" data-id="{{item.project_id}}" bindtap="openProjAdmins">项目管理员</button>
+        </view>
+      </view>
+      <view class="proj-roles">
+        <text class="tag tag-orange">负责人 {{item.creatorName || '—'}}</text>
+        <text wx:for="{{item.adminNames}}" wx:for-item="an" wx:key="*this" class="tag tag-blue">管理员 {{an}}</text>
+        <text wx:if="{{!item.adminNames.length}}" class="tag tag-gray">管理员 未设置</text>
+      </view>
+      <view class="flex-wrap" style="margin-top:12rpx">
+        <view wx:for="{{item.memberDuties}}" wx:for-item="mn" wx:key="*this" class="tag tag-blue">{{mn}}</view>
+        <text wx:if="{{!item.memberDuties.length}}" class="muted">暂无成员</text>
+      </view>
+    </view>
+    <view wx:if="{{!projects.length}}" class="empty">当前团队还没有项目，{{canManageTeam ? '点击上方「＋ 新建项目」开始协作' : '由团队负责人或管理员创建项目后在此分配成员'}}</view>
+  </block>
+
+  <!-- 超级管理员：创建账号 -->
+  <view wx:if="{{showInvite}}" class="mask" catchtap="closeInvite">
+    <view class="sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:12rpx"><text class="section-title">创建账号</text><text class="muted" catchtap="closeInvite">取消</text></view>
+      <view class="field-label">姓名</view><input class="field" data-k="name" value="{{form.name}}" bindinput="formInput" placeholder="如：成员C" />
+      <view class="field-label">账号</view><input class="field" data-k="account" value="{{form.account}}" bindinput="formInput" placeholder="至少 3 个字符" />
+      <view class="field-label">初始密码</view><input class="field" data-k="password" value="{{form.password}}" bindinput="formInput" placeholder="请设置初始密码" />
+      <view class="field-label">岗位 / 分工</view><input class="field" data-k="title" value="{{form.title}}" bindinput="formInput" placeholder="如：测试与验收" />
+      <view class="muted" style="margin-top:12rpx">新账号默认为普通用户（role=user），{{team ? '将自动加入当前团队「' + team.name + '」，岗位写入成员分工' : '可在创建后加入指定团队'}}。</view>
+      <button class="btn-primary block" style="margin-top:28rpx" bindtap="submitInvite">创建账号</button>
+    </view>
+  </view>
+
+  <!-- 团队负责人/管理员：添加已有用户加入团队，同时可设置分工 -->
+  <view wx:if="{{showAddMember}}" class="mask" catchtap="closeAddMember">
+    <view class="sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:12rpx"><text class="section-title">添加成员到「{{team.name}}」</text><text class="muted" catchtap="closeAddMember">取消</text></view>
+      <view class="field-label">按账号查找已有用户</view>
+      <input class="field" value="{{addAccount}}" bindinput="onAddAccount" placeholder="输入对方账号，如 memberB" />
+      <view class="field-label">分工 / 岗位（可选）</view>
+      <input class="field" value="{{addDuty}}" bindinput="onAddDuty" placeholder="如：前端开发、测试验收、文档撰写" />
+      <button class="btn-ghost block" style="margin-top:20rpx" bindtap="searchAccount">{{addSearching ? '查找中...' : '查找账号'}}</button>
+      <view wx:if="{{addResult}}" class="card" style="margin-top:20rpx">
+        <view class="row">
+          <view class="avatar" style="background:{{addResult.color}}">{{addResult.letter}}</view>
+          <view class="grow" style="margin-left:16rpx">
+            <view class="item-title">{{addResult.name}}</view>
+            <view class="item-meta">{{addResult.account}} · {{addResult.title || '普通用户'}}</view>
+          </view>
+        </view>
+        <button class="btn-primary block" style="margin-top:20rpx" bindtap="confirmAddMember">{{addResult.inTeam ? '已在团队中' : (addDuty ? '加入团队并设置分工' : '加入团队')}}</button>
+      </view>
+      <view class="muted" style="margin-top:16rpx">新用户账号由超级管理员创建；团队负责人与管理员只能把已有用户加入自己的团队。分工加入后可随时在成员菜单中修改。</view>
+    </view>
+  </view>
+
+  <!-- 新建 / 编辑团队 -->
+  <view wx:if="{{showTeamForm}}" class="mask" catchtap="closeTeamForm">
+    <view class="sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:12rpx"><text class="section-title">{{teamForm.editing ? '修改团队信息' : '新建团队'}}</text><text class="muted" catchtap="closeTeamForm">取消</text></view>
+      <view class="field-label">团队名称</view>
+      <input class="field" data-k="name" value="{{teamForm.name}}" bindinput="teamFormInput" placeholder="如：研发一组" />
+      <view class="field-label">团队简介</view>
+      <input class="field" data-k="desc" value="{{teamForm.desc}}" bindinput="teamFormInput" placeholder="一句话说明这个团队的职责" />
+      <view class="muted" style="margin-top:12rpx">每个团队拥有独立的项目、任务、知识库、圈子与群聊；创建者自动成为团队负责人（owner），可任免团队管理员与项目管理员。</view>
+      <button class="btn-primary block" style="margin-top:28rpx" bindtap="submitTeamForm">{{teamForm.editing ? '保存修改' : '创建团队'}}</button>
+    </view>
+  </view>
+
+  <!-- 分配项目成员 -->
+  <view wx:if="{{showAssign}}" class="mask" catchtap="closeAssign">
+    <view class="sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:12rpx"><text class="section-title">分配「{{assignProject.name}}」成员</text><text class="muted" catchtap="closeAssign">取消</text></view>
+      <view class="muted" style="margin-bottom:10rpx">点击成员切换勾选；项目负责人不可移除；取消成员身份时其项目管理员身份同步撤销</view>
+      <view wx:for="{{assignList}}" wx:key="uid" class="pick-row" data-id="{{item.uid}}" bindtap="toggleAssign">
+        <view class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+        <view class="grow" style="margin-left:16rpx"><view class="item-title">{{item.name}} <text wx:if="{{item.locked}}" class="tag tag-orange">项目负责人</text><text wx:if="{{item.isProjAdmin}}" class="tag tag-blue">项目管理员</text></view><view class="item-meta">{{item.account}} · {{item.roleLabel}}{{item.duty ? ' · 分工：' + item.duty : ''}}</view></view>
+        <view class="check {{item.checked?'on':''}}">{{item.checked?'✓':''}}</view>
+      </view>
+      <view wx:if="{{!assignList.length}}" class="empty">团队内暂无可分配的成员</view>
+      <view class="muted" style="margin-top:14rpx;line-height:1.6">项目成员会自动加入「{{assignProject.name}} · 项目群」；取消勾选保存后自动退出项目群，项目负责人不可移除。</view>
+      <button class="btn-primary block" style="margin-top:20rpx" bindtap="submitAssign">保存分配</button>
+    </view>
+  </view>
+
+  <!-- V5.4 项目管理员任免：仅在项目成员中选择，项目负责人锁定 -->
+  <view wx:if="{{showProjAdmins}}" class="mask" catchtap="closeProjAdmins">
+    <view class="sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:12rpx"><text class="section-title">项目管理员 · {{adminProject.name}}</text><text class="muted" catchtap="closeProjAdmins">取消</text></view>
+      <view class="muted" style="margin-bottom:10rpx">点击项目成员设为 / 取消项目管理员；★ 为项目负责人（固定最高权限，不可取消）</view>
+      <view wx:for="{{adminList}}" wx:key="uid" class="pick-row {{item.locked?'locked':''}}" data-id="{{item.uid}}" bindtap="toggleProjAdmin">
+        <view class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+        <view class="grow" style="margin-left:16rpx"><view class="item-title">{{item.name}} <text wx:if="{{item.locked}}" class="tag tag-orange">项目负责人</text><text wx:if="{{item.teamRole==='admin'}}" class="tag tag-blue">团队管理员</text></view><view class="item-meta">{{item.account}}{{item.duty ? ' · 分工：' + item.duty : ''}}</view></view>
+        <view class="check {{item.checked?'on':''}} {{item.locked?'star':''}}">{{item.locked?'★':(item.checked?'✓':'')}}</view>
+      </view>
+      <view wx:if="{{!adminList.length}}" class="empty">项目暂无成员，请先在「分配成员」中添加项目成员</view>
+      <view class="muted" style="margin-top:14rpx;line-height:1.6">项目管理员可修改项目信息、调整项目成员、创建与审核任务、管理项目群；不能任免其他项目管理员或删除项目。仅项目负责人、团队管理员或超级管理员可任免。</view>
+      <button class="btn-primary block" style="margin-top:20rpx" bindtap="submitProjAdmins">保存管理员</button>
+    </view>
+  </view>
+
+  <!-- V5.3 成员工作明细：当前团队内全部任务，按项目分类 -->
+  <view wx:if="{{showWork}}" class="mask" catchtap="closeWork">
+    <view class="sheet work-sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:16rpx"><text class="section-title">工作明细 · {{work.user.name}}</text><text class="muted" catchtap="closeWork">关闭</text></view>
+      <view class="work-head">
+        <view class="avatar lg" style="background:{{work.user.color}}">{{work.user.letter}}</view>
+        <view class="grow" style="margin-left:18rpx;min-width:0">
+          <view class="item-title">{{work.user.name}} <text class="tag tag-orange">{{work.roleText}}</text></view>
+          <view class="item-meta">{{work.user.account}} · 团队「{{work.team.name || '—'}}」</view>
+        </view>
+      </view>
+      <view class="work-summary">
+        <view class="ws-item"><text class="ws-num" style="color:#1aa874">{{work.summary.done}}</text><text class="ws-label">已完成</text></view>
+        <view class="ws-item"><text class="ws-num" style="color:#e5484d">{{work.summary.undone}}</text><text class="ws-label">未完成</text></view>
+        <view class="ws-item"><text class="ws-num">{{work.summary.total}}</text><text class="ws-label">任务合计</text></view>
+        <view class="ws-item"><text class="ws-num" style="color:#d98a10">{{work.summary.projectCount}}</text><text class="ws-label">参与项目</text></view>
+      </view>
+      <view class="work-bar"><view class="work-bar-fill" style="width:{{work.summary.pct}}%"></view></view>
+      <view class="muted center" style="margin-bottom:16rpx">完成率 {{work.summary.pct}}%</view>
+
+      <view wx:if="{{!work.projects.length}}" class="empty">该成员在本团队暂无任务</view>
+      <view wx:for="{{work.projects}}" wx:key="project_id" class="card work-proj">
+        <view class="row between">
+          <text class="wp-name">📁 {{item.name}}</text>
+          <text class="tag {{item.status==='进行中'?'tag-green':'tag-gray'}}">{{item.status}}</text>
+        </view>
+        <view class="item-meta" style="margin:6rpx 0 10rpx">{{item.done.length}} 已完成 · {{item.undone.length}} 未完成{{item.isMember ? ' · 项目成员' : ''}}</view>
+        <block wx:if="{{item.undone.length}}">
+          <view class="wg-title">未完成（{{item.undone.length}}）</view>
+          <view wx:for="{{item.undone}}" wx:for-item="t" wx:key="task_id" class="work-task">
+            <view class="grow"><view class="wt-title">{{t.title}}</view><view class="wt-meta">{{t.meta}}</view></view>
+          </view>
+        </block>
+        <block wx:if="{{item.done.length}}">
+          <view class="wg-title done">已完成（{{item.done.length}}）</view>
+          <view wx:for="{{item.done}}" wx:for-item="t" wx:key="task_id" class="work-task done">
+            <view class="grow"><view class="wt-title">{{t.title}}</view><view class="wt-meta">{{t.meta}}</view></view>
+          </view>
+        </block>
+        <view wx:if="{{!item.done.length && !item.undone.length}}" class="muted">该项目暂无分配给 TA 的任务</view>
+      </view>
+      <button class="btn-ghost block" style="margin-top:20rpx" bindtap="closeWork">关闭</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="card">
+    <view class="field-label">发布到圈子</view>
+    <view class="chips"><view wx:for="{{circles}}" wx:key="circle_id" class="chip {{item.circle_id===circle?'active':''}}" data-id="{{item.circle_id}}" bindtap="setCircle">{{item.name}}</view></view>
+    <view class="field-label">话题</view>
+    <view class="chips"><view wx:for="{{topics}}" wx:key="*this" class="chip {{item===topic?'active':''}}" data-t="{{item}}" bindtap="setTopic">{{item}}</view></view>
+    <view class="field-label">内容</view>
+    <textarea class="content" value="{{content}}" bindinput="onContent" placeholder="分享你的想法，输入 @姓名 提醒成员"></textarea>
+    <view class="tools">
+      <button class="btn-ghost" size="mini" bindtap="atSomeone">@ 提醒</button>
+      <button class="btn-ghost" size="mini" bindtap="chooseImage">📷 添加图片</button>
+    </view>
+    <view wx:if="{{images.length}}" class="img-row">
+      <view wx:for="{{images}}" wx:key="*this" class="img-wrap"><image src="{{item}}" mode="aspectFill" class="img"></image><text class="rm" data-i="{{index}}" bindtap="removeImg">×</text></view>
+    </view>
+    <button class="btn-primary publish" bindtap="publish">发布动态</button>
+  </view>
+</view>

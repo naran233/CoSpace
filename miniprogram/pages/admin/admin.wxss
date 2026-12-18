@@ -1,0 +1,26 @@
+/* V5.3 超管控制台 */
+.adm-grid .stat-item { padding:20rpx 12rpx; }
+.adm-grid .stat-num { font-size:40rpx; }
+.adm-toolbar { padding:22rpx; }
+.adm-account { padding:22rpx; }
+.adm-account.disabled { opacity:.62; }
+.adm-name { font-size:28rpx; font-weight:600; display:flex; align-items:center; flex-wrap:wrap; gap:8rpx; }
+.adm-teams { font-size:22rpx; color:#6b7688; margin-top:8rpx; line-height:1.6; }
+.adm-more { color:#9aa4b2; font-size:34rpx; padding:0 10rpx; }
+.adm-team { padding:24rpx; }
+.adm-team.not-joined { border:2rpx dashed #dbe2ee; }
+.adm-team-name { font-size:29rpx; font-weight:600; color:#263143; }
+.adm-date { font-size:20rpx; color:#9aa4b2; margin-left:10rpx; flex:none; }
+.adm-meta { margin-top:12rpx; font-size:23rpx; color:#526071; line-height:1.7; }
+.adm-code { background:#eef2f8; color:#3b6ef5; padding:2rpx 10rpx; border-radius:6rpx; font-size:22rpx; }
+.adm-team-stats { display:flex; margin-top:16rpx; background:#f7f9fc; border-radius:12rpx; padding:14rpx 0; }
+.adm-team-stats > view { flex:1; text-align:center; }
+.ats-num { display:block; font-size:28rpx; font-weight:600; color:#263143; line-height:1.3; }
+.ats-label { font-size:20rpx; color:#8a94a6; }
+.adm-team-acts { display:flex; align-items:center; flex-wrap:wrap; gap:14rpx; margin-top:18rpx; }
+.adm-join-note { font-size:21rpx; }
+.adm-log-row { display:flex; align-items:flex-start; justify-content:space-between; gap:14rpx; padding:14rpx 0; border-bottom:2rpx solid #f0f2f6; font-size:24rpx; line-height:1.6; }
+.adm-log-row:last-child { border-bottom:none; }
+.adm-log-who { font-weight:600; color:#263143; }
+.adm-log-act { color:#3b6ef5; }
+.adm-log-time { font-size:20rpx; color:#9aa4b2; flex:none; }

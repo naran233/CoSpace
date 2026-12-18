@@ -1,0 +1,13 @@
+{
+  "name": "cospace-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "协作空间 CoSpace - 文档知识库 + 任务协作 + 团队社区",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

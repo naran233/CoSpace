@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="card editor-card">
+    <view class="row between" style="margin-bottom:8rpx">
+      <text class="tag {{dirty?'tag-orange':'tag-green'}}">{{dirty?'● 有未保存修改':'✓ 已保存'}}</text>
+      <text class="muted">版本 v{{doc.version}} · {{wordCount}} 字 / {{lineCount}} 行</text>
+    </view>
+
+    <input class="title-input" value="{{title}}" bindinput="onTitle" placeholder="文档标题" />
+    <view class="meta-row">
+      <picker mode="selector" range="{{folderNames}}" value="{{folderIndex}}" bindchange="onFolder">
+        <view class="picker-btn">▣ {{folderLabel}} ▾</view>
+      </picker>
+      <input class="tags-input" value="{{tags}}" bindinput="onTags" placeholder="标签，逗号分隔" />
+    </view>
+
+    <view class="seg" style="margin:18rpx 0">
+      <view class="seg-item {{mode==='edit'?'active':''}}" data-mode="edit" bindtap="setMode">编辑</view>
+      <view class="seg-item {{mode==='split'?'active':''}}" data-mode="split" bindtap="setMode">分栏</view>
+      <view class="seg-item {{mode==='preview'?'active':''}}" data-mode="preview" bindtap="setMode">预览</view>
+    </view>
+
+    <scroll-view wx:if="{{mode!=='preview'}}" scroll-y class="edit-pane">
+      <view class="toolbar">
+        <view wx:for="{{toolbar}}" wx:key="k" class="tool-btn" data-k="{{item.k}}" catchtap="insert">{{item.label}}</view>
+      </view>
+      <textarea class="content-input" value="{{content}}" cursor="{{cursor}}" bindinput="onContent" bindblur="onCursor" placeholder="支持 Markdown：标题、加粗、列表、引用、代码块" />
+    </scroll-view>
+
+    <scroll-view wx:if="{{mode!=='edit'}}" scroll-y class="preview-pane">
+      <rich-text nodes="{{html}}" />
+      <view wx:if="{{!content}}" class="empty">暂无正文，切到编辑页写点什么吧</view>
+    </scroll-view>
+
+    <view class="btn-row">
+      <button class="btn-primary grow" bindtap="save">保存</button>
+      <button class="btn-ghost" bindtap="undo" wx:if="{{dirty}}">撤销修改</button>
+      <button class="btn-ghost" bindtap="toggleFav">{{favorite?'★ 收藏':'☆ 收藏'}}</button>
+    </view>
+    <view class="btn-row">
+      <button class="btn-ghost grow" bindtap="summary">✦ 智能摘要</button>
+      <button class="btn-danger grow" bindtap="remove">删除</button>
+    </view>
+  </view>
+</view>

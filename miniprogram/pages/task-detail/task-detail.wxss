@@ -1,0 +1,8 @@
+.h-title { font-size:34rpx; font-weight:600; margin-bottom:16rpx; }
+.info { color:#6b7688; font-size:26rpx; margin:8rpx 0; }
+.sub-row { display:flex; align-items:center; gap:16rpx; padding:18rpx 0; border-bottom:2rpx solid #eef1f6; }
+.checkbox { width:40rpx; height:40rpx; border:3rpx solid #c9d0da; border-radius:8rpx; display:flex; align-items:center; justify-content:center; color:#fff; font-size:26rpx; }
+.checkbox.checked { background:#1aa874; border-color:#1aa874; }
+.done { text-decoration:line-through; color:#9aa4b2; }
+.add-row { display:flex; gap:12rpx; margin-top:20rpx; align-items:center; }
+.add-row input { flex:1; border:2rpx solid #e5e9f0; border-radius:10rpx; padding:14rpx; font-size:26rpx; }

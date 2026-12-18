@@ -1,0 +1,104 @@
+<view class="page">
+  <view class="page-head">
+    <view><view class="h-title">超管控制台</view><view class="h-sub">独立管理界面 · 全站账号、全部团队、数据导出与操作日志</view></view>
+    <button class="btn-ghost" size="mini" bindtap="loadAll">↻ 刷新</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <block wx:if="{{ready}}">
+    <view class="stat-grid adm-grid">
+      <view class="stat-item"><text class="stat-num">{{counts.users || 0}}</text><text class="stat-label">全站账号</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#d98a10">{{counts.teams || 0}}</text><text class="stat-label">全部团队</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#1aa874">{{counts.tasks || 0}}</text><text class="stat-label">全站任务</text></view>
+    </view>
+    <view class="stat-grid adm-grid">
+      <view class="stat-item"><text class="stat-num">{{counts.documents || 0}}</text><text class="stat-label">全站文档</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#a855f7">{{counts.groupChats || 0}}</text><text class="stat-label">群聊会话</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#1aa874">{{counts.posts || 0}}</text><text class="stat-label">社区动态</text></view>
+    </view>
+
+    <view class="seg" style="margin-bottom:20rpx">
+      <view class="seg-item {{tab==='accounts'?'active':''}}" data-t="accounts" bindtap="switchTab">账号管理 {{counts.users || 0}}</view>
+      <view class="seg-item {{tab==='teams'?'active':''}}" data-t="teams" bindtap="switchTab">团队总览 {{counts.teams || 0}}</view>
+      <view class="seg-item {{tab==='data'?'active':''}}" data-t="data" bindtap="switchTab">数据与日志</view>
+    </view>
+
+    <!-- 账号管理 -->
+    <block wx:if="{{tab==='accounts'}}">
+      <view class="card adm-toolbar">
+        <input class="field" value="{{search}}" bindinput="onSearch" placeholder="搜索姓名 / 账号 / 岗位" />
+        <view class="muted" style="margin-top:12rpx">共 {{accountView.length}} 个账号 · 点击右侧「···」停用/启用、重置密码或删除</view>
+      </view>
+      <view wx:for="{{accountView}}" wx:key="uid" class="card adm-account {{item.status==='停用'?'disabled':''}}">
+        <view class="row">
+          <view class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+          <view class="grow" style="margin-left:16rpx;min-width:0">
+            <view class="adm-name">{{item.name}} <text class="tag {{item.isSup?'tag-orange':'tag-gray'}}">{{item.roleText}}</text> <text class="tag {{item.status==='停用'?'tag-red':'tag-green'}}">{{item.status || '在职'}}</text></view>
+            <view class="item-meta">{{item.account}}{{item.title ? ' · ' + item.title : ''}} · 加入 {{item.created_at}}</view>
+            <view class="adm-teams">团队：{{item.teamsText}}</view>
+          </view>
+          <view wx:if="{{item.canAct}}" class="adm-more" data-id="{{item.uid}}" bindtap="accountAction">···</view>
+        </view>
+      </view>
+      <view wx:if="{{!accountView.length}}" class="empty">没有匹配的账号</view>
+    </block>
+
+    <!-- 团队总览 -->
+    <block wx:if="{{tab==='teams'}}">
+      <view class="muted" style="margin-bottom:14rpx">超级管理员可查看全部团队；未加入的团队不会出现在团队切换列表中，点击「加入并进入」后才会加入。</view>
+      <view wx:for="{{teams}}" wx:key="team_id" class="card adm-team {{item.joined?'':'not-joined'}}">
+        <view class="row between">
+          <view class="row grow" style="flex-wrap:wrap;gap:8rpx">
+            <text class="adm-team-name">{{item.name}}</text>
+            <text class="tag {{item.joined?'tag-green':'tag-gray'}}">{{item.joinedText}}</text>
+            <text wx:if="{{item.isOwner}}" class="tag tag-orange">我创建</text>
+          </view>
+          <text class="adm-date">{{item.created_at}}</text>
+        </view>
+        <view wx:if="{{item.desc}}" class="item-meta">{{item.desc}}</view>
+        <view class="adm-meta">
+          <view>创建者：{{item.owner_name}}（{{item.owner_account}}）</view>
+          <view>管理员：{{item.adminsText}}</view>
+          <view>邀请码：<text class="adm-code">{{item.invite_code || '—'}}</text></view>
+        </view>
+        <view class="adm-team-stats">
+          <view><text class="ats-num">{{item.memberCount}}</text><text class="ats-label">成员</text></view>
+          <view><text class="ats-num">{{item.projectCount}}</text><text class="ats-label">项目</text></view>
+          <view><text class="ats-num">{{item.taskCount}}</text><text class="ats-label">任务</text></view>
+          <view><text class="ats-num">{{item.docCount}}</text><text class="ats-label">文档</text></view>
+          <view><text class="ats-num">{{item.chatCount}}</text><text class="ats-label">会话</text></view>
+          <view><text class="ats-num">{{item.messageCount}}</text><text class="ats-label">消息</text></view>
+        </view>
+        <view class="adm-team-acts">
+          <block wx:if="{{item.joined}}">
+            <button class="btn-primary" size="mini" data-id="{{item.team_id}}" bindtap="adminEnterTeam">切换进入</button>
+            <button class="btn-ghost" size="mini" data-id="{{item.team_id}}" bindtap="adminManageTeam">团队管理</button>
+          </block>
+          <block wx:else>
+            <button class="btn-primary" size="mini" data-id="{{item.team_id}}" bindtap="adminEnterTeam">加入并进入</button>
+            <text class="muted adm-join-note">未加入的团队不会出现在团队切换列表中</text>
+          </block>
+        </view>
+      </view>
+      <view wx:if="{{!teams.length}}" class="empty">暂无团队</view>
+    </block>
+
+    <!-- 数据与日志 -->
+    <block wx:if="{{tab==='data'}}">
+      <view class="card">
+        <view class="section-title">数据备份与导出</view>
+        <view class="muted" style="line-height:1.7">导出全部团队、账号、项目、文档、聊天等完整数据（JSON）。服务端数据文件位于 <text class="adm-code">web-deploy/data/db.json</text>。</view>
+        <button class="btn-primary block" style="margin-top:20rpx" bindtap="copyExportUrl">复制全站数据导出地址</button>
+      </view>
+      <view class="card">
+        <view class="section-title">操作日志（最近 {{logs.length}} 条）</view>
+        <view wx:if="{{!logsLoaded}}" class="muted">加载中...</view>
+        <view wx:for="{{logs}}" wx:key="log_id" class="adm-log-row">
+          <view class="grow"><text class="adm-log-who">{{item.who}}</text><text class="adm-log-act"> {{item.action}}</text><text class="muted"> {{item.detail}}</text></view>
+          <text class="adm-log-time">{{item.time}}</text>
+        </view>
+        <view wx:if="{{logsLoaded && !logs.length}}" class="empty">暂无日志</view>
+      </view>
+    </block>
+  </block>
+</view>

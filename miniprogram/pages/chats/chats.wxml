@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="page-head">
+    <view><view class="h-title">消息</view><view class="h-sub">{{totalUnread ? totalUnread + ' 条未读消息' : '项目沟通，消息实时同步'}}</view></view>
+    <button class="btn-primary" size="mini" bindtap="newChat">＋ 发起会话</button>
+  </view>
+
+  <view class="card chat-list">
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:if="{{!loading && chats.length===0}}" class="empty">还没有会话，点「发起会话」开始聊天</view>
+    <view wx:for="{{chats}}" wx:key="chat_id" class="chat-item" data-id="{{item.chat_id}}" data-kind="{{item.kind}}" data-system="{{item.isSystem}}" bindtap="openChat" bindlongpress="chatAction">
+      <view class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+      <view class="grow chat-body">
+        <view class="row between">
+          <text class="chat-name">{{item.title}}<text wx:if="{{item.kindLabel}}" class="tag chat-kind {{item.kind==='team'?'tag-blue':'tag-orange'}}">{{item.kindLabel}}</text><text wx:elif="{{item.chat_type==='group'}}" class="tag tag-gray">{{item.memberUsers.length}}人</text></text>
+          <text class="chat-time">{{item.time}}</text>
+        </view>
+        <view class="row between">
+          <text class="chat-preview">{{item.senderName}}{{item.preview}}</text>
+          <text wx:if="{{item.unread}}" class="badge">{{item.unread}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="tip">长按会话可标记已读或删除会话；团队大群 / 项目群成员由系统自动同步</view>
+
+  <!-- V5.3 发起会话：私聊 / 群聊统一面板 -->
+  <view wx:if="{{showNew}}" class="mask" catchtap="closeNew">
+    <view class="new-sheet" catchtap="noop">
+      <view class="row between" style="margin-bottom:16rpx"><text class="section-title">发起会话</text><text class="muted" catchtap="closeNew">取消</text></view>
+      <view class="nc-tabs">
+        <view class="nc-tab {{newMode==='direct'?'on':''}}" data-m="direct" bindtap="switchNewMode">私聊 · 一对一</view>
+        <view class="nc-tab {{newMode==='group'?'on':''}}" data-m="group" bindtap="switchNewMode">群聊 · 多人</view>
+      </view>
+      <block wx:if="{{newMode==='direct'}}">
+        <view class="new-hint">从本团队通讯录中选择一位成员，点击「开始私聊」（已有会话会直接打开）。</view>
+      </block>
+      <block wx:else>
+        <view class="field-label">群聊名称</view>
+        <input class="field" value="{{newName}}" bindinput="onNewName" placeholder="如：前端小组 / 需求评审" maxlength="40" />
+        <view class="chips" wx:if="{{selectedUsers.length}}">
+          <view wx:for="{{selectedUsers}}" wx:key="uid" class="sel-chip" data-id="{{item.uid}}" bindtap="removeSelected">{{item.name}} ×</view>
+        </view>
+        <view wx:else class="muted" style="margin:12rpx 0">尚未选择成员</view>
+      </block>
+      <view class="nc-tools">
+        <input class="nc-search" value="{{newQ}}" bindinput="onNewSearch" placeholder="搜索姓名或账号" />
+        <text wx:if="{{newMode==='group'}}" class="nc-link" bindtap="selectAllNew">全选</text>
+        <text wx:if="{{newMode==='group'}}" class="nc-link" bindtap="clearNew">清空</text>
+      </view>
+      <scroll-view scroll-y class="nc-list">
+        <view wx:for="{{contactView}}" wx:key="uid" class="nc-row" data-id="{{item.uid}}" bindtap="toggleNew">
+          <view class="nc-check {{item.checked?'on':''}}">{{item.checked?'✓':''}}</view>
+          <view class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+          <view class="grow nc-info">
+            <view class="nc-name">{{item.name}} <text class="tag tag-gray">{{item.roleText}}</text><text wx:if="{{item.chatId}}" class="tag tag-orange">已有会话</text></view>
+            <view class="item-meta">{{item.account}}{{item.title ? ' · ' + item.title : ''}}</view>
+          </view>
+        </view>
+        <view wx:if="{{!contactView.length}}" class="empty">没有匹配的成员</view>
+      </scroll-view>
+      <view class="new-hint" style="margin-top:12rpx">团队大群与项目群由系统自动创建并同步成员，无需手动建立。</view>
+      <button class="btn-primary block" style="margin-top:20rpx" loading="{{creating}}" bindtap="confirmNew">{{newMode==='direct' ? '开始私聊' : '创建群聊'}}</button>
+    </view>
+  </view>
+</view>

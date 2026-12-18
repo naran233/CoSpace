@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="hero">
+    <text class="greet">协作空间 CoSpace</text>
+    <text class="sub">{{user ? '你好，' + user.name + ' · 数据实时来自服务器' : '正在加载...'}}</text>
+    <view class="team-switch-row">
+      <picker wx:if="{{teams.length > 0}}" class="team-picker" mode="selector" range="{{teamNames}}" value="{{teamIndex}}" bindchange="onSwitchTeam">
+        <view class="team-pill"><text class="team-dot">◈</text><text class="team-pill-name">{{teamName || '选择团队'}}</text><text class="team-pill-arrow">▾ 切换</text></view>
+      </picker>
+      <view wx:else class="team-pill" bindtap="goMembers"><text class="team-dot">＋</text><text class="team-pill-name">创建 / 加入团队</text></view>
+      <text wx:if="{{teams.length > 1}}" class="team-tip">共 {{teams.length}} 个团队，点击切换</text>
+      <text wx:elif="{{teamRoleLabel}}" class="team-tip">{{teamRoleLabel}}</text>
+    </view>
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat-item"><text class="stat-num">{{stats.docs}}</text><text class="stat-label">文档</text></view>
+    <view class="stat-item"><text class="stat-num" style="color:#f0a020">{{stats.tasks}}</text><text class="stat-label">我的待办</text></view>
+    <view class="stat-item"><text class="stat-num" style="color:#e5484d">{{stats.unread}}</text><text class="stat-label">未读通知</text></view>
+  </view>
+
+  <view class="card msg-card" bindtap="goChats">
+    <view class="row">
+      <view class="msg-ico" style="background:#eaf0ff;color:#3b6ef5">✉</view>
+      <view class="grow msg-body">
+        <view class="row between"><text class="item-title">即时通讯</text><text wx:if="{{chatUnread}}" class="badge">{{chatUnread}}</text></view>
+        <view class="item-meta">项目群聊与私聊 · 消息实时同步</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="line"></view>
+    <view class="row" catchtap="goNotifications">
+      <view class="msg-ico" style="background:#fff2dc;color:#e08a10">♢</view>
+      <view class="grow msg-body">
+        <view class="row between"><text class="item-title">通知中心</text><text wx:if="{{notifyUnread}}" class="badge">{{notifyUnread}}</text></view>
+        <view class="item-meta">任务提醒 · 社区动态 · @我</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="line"></view>
+    <view class="row" catchtap="goMembers">
+      <view class="msg-ico" style="background:#e3f7ef;color:#1aa874">♙</view>
+      <view class="grow msg-body">
+        <view class="row between"><text class="item-title">团队与项目</text><text class="tag {{canManageTeam ? 'tag-green' : 'tag-gray'}}">{{canManageTeam ? '可管理' : '查看'}}</text></view>
+        <view class="item-meta">{{teamName || '暂未加入团队'}} · 成员与项目 · 角色：{{teamRoleLabel || '—'}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card progress-card">
+    <view class="row between"><text class="p-title">任务完成率</text><text class="p-num">{{completionRate}}%</text></view>
+    <view class="p-track"><view class="p-bar" style="width:{{completionRate}}%"></view></view>
+    <view wx:if="{{overdue>0}}" class="p-warning">⚠ 有 {{overdue}} 个任务已逾期</view>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goDocs"><text>▤</text><text>文档知识</text></view>
+    <view class="quick-item" bindtap="goTasks"><text>☑</text><text>任务协作</text></view>
+    <view class="quick-item" bindtap="goCircles"><text>◉</text><text>团队社区</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的任务</view>
+    <view wx:if="{{myTasks.length === 0}}" class="empty">暂无待办任务</view>
+    <view wx:for="{{myTasks}}" wx:key="task_id" class="list-item">
+      <view class="row between"><text class="item-title">{{item.title}}</text>
+        <text class="tag {{item.status==='进行中'?'tag-orange':'tag-blue'}}">{{item.status}}</text></view>
+      <view class="item-meta">截止 {{item.deadline}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">最新动态</view>
+    <view wx:for="{{latestPosts}}" wx:key="post_id" class="list-item">
+      <view class="row"><view class="avatar" style="background:#3b6ef5">{{item.letter}}</view>
+        <view class="grow" style="margin-left:16rpx"><text class="item-title">{{item.who}}</text>
+        <view class="item-meta">{{item.content}}</view></view></view>
+    </view>
+  </view>
+</view>

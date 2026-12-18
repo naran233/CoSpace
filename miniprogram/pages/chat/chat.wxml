@@ -1,0 +1,80 @@
+<view class="page chat-page">
+  <view wx:if="{{activeRtc}}" class="rtc-bar">
+    <text>{{activeRtc.kind==='meeting'?'会议进行中':(activeRtc.kind==='video'?'视频通话中':'语音通话中')}}</text>
+    <text class="rtc-bar-act" wx:if="{{activeRtc.roomId}}" catchtap="joinRtc">加入</text>
+    <text class="rtc-bar-act danger" catchtap="leaveRtc">退出</text>
+  </view>
+  <scroll-view scroll-y class="msg-scroll" scroll-into-view="{{toView}}" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{rows}}" wx:key="key" class="row-wrap">
+      <view wx:if="{{item.kind==='date'}}" class="date-line">{{item.label}}</view>
+      <view wx:elif="{{item.msg_type==='system'}}" class="sys-line"><text>{{item.content}}</text></view>
+      <view wx:else class="msg-row {{item.mine?'mine':''}}">
+        <view wx:if="{{!item.mine}}" class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+        <view class="bubble {{item.mine?'my-bubble':''}}" data-id="{{item.msg_id}}" data-uid="{{item.user_id}}" bindlongpress="messageAction">
+          <view wx:if="{{isGroup && !item.mine}}" class="sender">{{item.senderName}}</view>
+          <view wx:if="{{item.msg_type==='audio'}}" class="mp-audio" data-url="{{item.attachment.url}}" bindtap="playVoice">▶ 语音 {{item.voiceDur}}</view>
+          <view wx:elif="{{item.msg_type==='file'}}" class="mp-file" data-url="{{item.attachment.url}}" bindtap="openFile">📎 {{item.attachment.name}} · {{item.fileSize}}</view>
+          <image wx:elif="{{item.msg_type==='image' && item.images && item.images.length}}" class="msg-image" src="{{item.images[0]}}" data-url="{{item.images[0]}}" bindtap="previewImage" mode="widthFix" />
+          <text wx:else class="msg-text">{{item.content}}</text>
+          <view class="msg-time">{{item.time}}</view>
+        </view>
+        <view wx:if="{{item.mine}}" class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+      </view>
+    </view>
+    <view wx:if="{{rows.length===0}}" class="empty">还没有消息，说句hello吧</view>
+    <view id="bottom" class="bottom-anchor"></view>
+  </scroll-view>
+
+  <view class="composer">
+    <view wx:if="{{recording}}" class="voice-bar"><view class="rec-dot"></view>正在录音 {{voiceSec}} 秒 · 再次点击麦克风发送</view>
+    <view class="composer-row">
+      <view class="icon-btn" catchtap="togglePanel">{{isGroup?'☰':'ℹ'}}</view>
+      <input class="msg-input" value="{{text}}" bindinput="onInput" confirm-type="send" bindconfirm="send" placeholder="输入消息..." />
+      <view class="icon-btn {{showRtcPanel?'on':''}}" catchtap="showRtc">☎</view>
+      <view class="icon-btn" catchtap="toggleEmoji">☺</view>
+      <view class="icon-btn" catchtap="chooseImage">⊕</view>
+      <view class="icon-btn" catchtap="chooseFile">📎</view>
+      <view class="icon-btn {{recording?'rec':''}}" catchtap="toggleVoice">🎙</view>
+      <view wx:if="{{isGroup}}" class="icon-btn" catchtap="mention">@</view>
+      <button class="send-btn" size="mini" bindtap="send">发送</button>
+    </view>
+    <scroll-view wx:if="{{showEmoji}}" scroll-y class="emoji-panel">
+      <view wx:for="{{emojis}}" wx:key="*this" class="emoji" data-e="{{item}}" catchtap="pickEmoji">{{item}}</view>
+    </scroll-view>
+    <view wx:if="{{showRtcPanel}}" class="rtc-panel">
+      <view class="row between"><text class="section-title">发起通话 / 会议</text><text class="muted" catchtap="showRtc">关闭</text></view>
+      <view wx:if="{{isGroup}}" class="rtc-hint">选择参与者（可多选 / 全选），音视频请在 Web 端参与</view>
+      <view wx:if="{{isGroup}}" class="rtc-picks">
+        <view class="rtc-pick" catchtap="pickRtcAll">{{rtcPicked.length === users.length-1?'取消全选':'全选'}}</view>
+        <view wx:for="{{users}}" wx:key="user_id" wx:if="{{item.user_id !== me.userId}}" class="rtc-pick {{rtcPicked.indexOf(item.user_id)>=0?'on':''}}" data-id="{{item.user_id}}" catchtap="pickRtcMember">{{item.name}}</view>
+      </view>
+      <view class="rtc-actions">
+        <button class="rtc-btn" data-kind="audio" bindtap="rtcAction">语音通话</button>
+        <button class="rtc-btn" data-kind="video" bindtap="rtcAction">视频通话</button>
+        <button class="rtc-btn primary" data-kind="meeting" bindtap="rtcAction">发起会议</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showPanel}}" class="mask" catchtap="togglePanel">
+    <view class="side-panel" catchtap="noop">
+      <view class="row between" style="margin-bottom:20rpx"><text class="section-title">{{chat.chat_type==='group'?chat.name:title}}</text><text class="muted" catchtap="togglePanel">关闭</text></view>
+      <view wx:if="{{isSystem}}" class="sys-tip">{{kindTxt}}成员随{{kindTxt==='团队大群'?'团队成员':'项目成员'}}自动同步，不能手动邀请、移除或退出。</view>
+      <view class="muted" style="margin-bottom:12rpx">群成员 · {{chat.members.length}} 人</view>
+      <view wx:for="{{memberList}}" wx:key="uid" wx:if="{{item.isMember}}" class="pick-row">
+        <view class="avatar" style="background:{{item.color}}">{{item.letter}}</view>
+        <view class="grow" style="margin-left:16rpx"><view class="item-title">{{item.name}} <text wx:if="{{item.user_id===chat.owner_id}}" class="tag tag-orange">{{isSystem ? (chat.kind==='team'?'团队创建者':'项目创建者') : '群主'}}</text><text wx:elif="{{item.isGroupAdmin}}" class="tag tag-blue">管理员</text></view><view class="item-meta">{{item.title || '成员'}}</view></view>
+      </view>
+      <block wx:if="{{isGroup && isAdmin && !isSystem}}">
+        <view class="line"></view>
+        <view class="muted" style="margin-bottom:12rpx">邀请成员加入群聊（群主与群管理员可操作）</view>
+        <view wx:for="{{inviteCandidates}}" wx:key="uid" class="pick-row" data-id="{{item.uid}}" bindtap="toggleInvite">
+          <view class="grow item-title">{{item.name}}</view>
+          <view class="check {{item.checked?'on':''}}">{{item.checked?'✓':''}}</view>
+        </view>
+        <button class="btn-ghost block" style="margin-top:16rpx" bindtap="addMembers">添加选中成员</button>
+      </block>
+      <button wx:if="{{!isSystem}}" class="btn-danger block" style="margin-top:24rpx" bindtap="closeChat">{{isGroup && canDissolve?'解散群聊':'退出会话'}}</button>
+    </view>
+  </view>
+</view>

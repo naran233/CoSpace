@@ -1,0 +1,96 @@
+# CoSpace P0 反向代理示例（Nginx）
+# 用法：放到 /etc/nginx/conf.d/cospace.conf 或 nginx/conf/vhosts/cospace.conf
+#      替换 your.domain.com 与证书路径；先在服务器上执行 scripts/gen-cert.sh 生成自签证书，
+#      正式环境建议改用 Let's Encrypt 证书。
+# 注意：limit_req_zone / gzip / upstream 属于 http 块，若 include 在 server 块内请移到 http 块。
+
+limit_req_zone $binary_remote_addr zone=cospace_login:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=cospace_upload:10m rate=20r/m;
+limit_req_zone $binary_remote_addr zone=cospace_api:10m rate=120r/m;
+
+upstream cospace_backend {
+    server 127.0.0.1:3000;
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    server_name your.domain.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name your.domain.com;
+
+    ssl_certificate     /etc/nginx/certs/cospace.crt;
+    ssl_certificate_key /etc/nginx/certs/cospace.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    client_max_body_size 25m;
+
+    # 静态资源长缓存（前端带版本号时可改 immutable）
+    location ~* \.(js|css|png|jpg|jpeg|gif|svg|ico|woff2?)$ {
+        root /path/to/协作空间项目/web-deploy/public;
+        expires 7d;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+
+    # SSE：必须关闭缓冲，否则推送会被 nginx 攒着发
+    location /api/events {
+        proxy_pass http://cospace_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection '';
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 24h;
+        chunked_transfer_encoding off;
+    }
+
+    # WebSocket：小程序即时通讯信令
+    location /ws {
+        proxy_pass http://cospace_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 24h;
+        proxy_send_timeout 24h;
+    }
+
+    location /api/auth/login {
+        limit_req zone=cospace_login burst=5 nodelay;
+        proxy_pass http://cospace_backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location ~ ^/api/upload {
+        limit_req zone=cospace_upload burst=5 nodelay;
+        proxy_pass http://cospace_backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /api/ {
+        limit_req zone=cospace_api burst=40 nodelay;
+        proxy_pass http://cospace_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location / {
+        proxy_pass http://cospace_backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

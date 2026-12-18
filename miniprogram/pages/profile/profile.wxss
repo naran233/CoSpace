@@ -1,0 +1,26 @@
+.login-card { text-align:center; padding:48rpx 32rpx; }
+.login-logo { width:96rpx; height:96rpx; border-radius:24rpx; background:linear-gradient(135deg,#3b6ef5,#6a8dff); color:#fff; font-size:52rpx; font-weight:700; line-height:96rpx; margin:0 auto 24rpx; }
+.login-title { font-size:34rpx; font-weight:600; }
+.login-sub { color:#6b7688; font-size:24rpx; margin:8rpx 0 32rpx; }
+.field-label { text-align:left; font-size:24rpx; color:#6b7688; margin:16rpx 0 8rpx; }
+.field-input { text-align:left; padding:18rpx 20rpx; border:2rpx solid #e5e9f0; border-radius:10rpx; font-size:28rpx; }
+.login-btn { margin-top:32rpx; }
+.hint { color:#9aa4b2; font-size:22rpx; line-height:1.8; margin-top:24rpx; }
+.hero { display:flex; align-items:center; background:linear-gradient(120deg,#3b6ef5,#6a8dff); border-radius:20rpx; padding:32rpx; margin-bottom:24rpx; }
+.avatar.lg { width:96rpx; height:96rpx; font-size:44rpx; border:4rpx solid rgba(255,255,255,.6); }
+.uinfo { margin-left:24rpx; display:flex; flex-direction:column; }
+.uname { color:#fff; font-size:36rpx; font-weight:600; }
+.urole { color:rgba(255,255,255,.9); font-size:24rpx; margin-top:6rpx; }
+.info-row { display:flex; justify-content:space-between; padding:20rpx 0; border-bottom:2rpx solid #eef1f6; font-size:28rpx; }
+.logout { width:100%; margin-top:24rpx; background:#fdecec; color:#e5484d; border-radius:12rpx; font-size:28rpx; }
+.entry-card { padding:8rpx 24rpx; }
+.entry-row { display:flex; justify-content:space-between; align-items:center; padding:22rpx 0; border-bottom:2rpx solid #eef1f6; font-size:28rpx; }
+.entry-row:last-child { border-bottom:none; }
+.arrow { color:#b6bfcc; font-size:38rpx; }
+/* V5.2 登录注册切换 */
+.auth-seg { display:flex; background:#f1f4fa; border-radius:12rpx; padding:6rpx; margin-bottom:12rpx; }
+.seg-item { flex:1; text-align:center; padding:14rpx 0; font-size:26rpx; color:#6b7688; border-radius:9rpx; }
+.seg-item.on { background:#fff; color:#3b6ef5; font-weight:600; box-shadow:0 2rpx 8rpx rgba(20,40,90,.08); }
+.form-msg { text-align:left; color:#e5484d; background:#fdecec; border-radius:10rpx; padding:14rpx 18rpx; font-size:24rpx; line-height:1.5; margin-top:20rpx; }
+.demo-acc-row { display:flex; flex-wrap:wrap; gap:12rpx; margin-top:20rpx; }
+.demo-acc { font-size:22rpx; color:#3b6ef5; background:#eaf0ff; border-radius:999rpx; padding:8rpx 16rpx; }

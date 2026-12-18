@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>协作空间 CoSpace · 文档 · 任务 · 社区</title>
+<link rel="stylesheet" href="css/style.css?v=20261219b">
+</head>
+<body data-theme="light">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.2l2.8 2.8L16 9.4"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.2 6-5.2s6 1.8 6 5.2"/><circle cx="17.5" cy="9.5" r="2.3"/><path d="M21 19.5c0-2.4-1.5-3.8-3.8-3.8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5z"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L22 20.5H2z"/><path d="M12 9.5v5M12 17.6v.1"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="14" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.6" cy="6" r="1.3"/><circle cx="4.6" cy="12" r="1.3"/><circle cx="4.6" cy="18" r="1.3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-gantt" viewBox="0 0 24 24"><path d="M4 6h9M4 12h13M4 18h6"/><circle cx="15" cy="6" r="0" /></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v7.5A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L4 20.5l1.5-4.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/><path d="M17 5.2a3.4 3.4 0 0 1 0 6.6M18 14.6c2.1.5 3.5 2.2 3.5 4.4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.4 2.1 2.1 3.5 2.1s2.6-.7 3.5-2.1"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.5 13.3l-7.2 7.2a2 2 0 0 1-2.8 0L3.5 13.5V3.5h10l7 7a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6"/><path d="M19 6l-5 6 5 6"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 6l5 6-5 6"/><path d="M5 6l5 6-5 6"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-docplus" viewBox="0 0 24 24"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3v6h6"/><path d="M12 12.5v5M9.5 15h5"/></symbol>
+  <symbol id="i-bold" viewBox="0 0 24 24"><path d="M7 4.5h6.2a4 4 0 0 1 0 8H7z"/><path d="M7 12.5h7a4 4 0 0 1 0 8H7z"/></symbol>
+  <symbol id="i-h1" viewBox="0 0 24 24"><path d="M5 5v14M13 5v14M5 12h8"/><path d="M17.5 9.5L20 8v11"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 7h4v5H7z"/><path d="M7 12c0 2.5-1 4-3 5"/><path d="M15 7h4v5h-4z"/><path d="M15 12c0 2.5-1 4-3 5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-listol" viewBox="0 0 24 24"><path d="M9.5 6.5H21M9.5 12H21M9.5 17.5H21"/><path d="M4 5.5h1.5v4M3.5 9.5H6"/><path d="M3.6 15.2c.4-.6 2.4-.9 2.4.5 0 1-2.4 1.6-2.4 3.3H6.2"/></symbol>
+  <symbol id="i-check-square" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.2l2.8 2.8L16 9.4"/></symbol>
+</svg>
+<div id="app">
+  <!-- 登录 / 注册页 -->
+  <div id="login-view" class="login-wrap">
+    <div class="auth-shell">
+      <aside class="auth-aside">
+        <div class="auth-brand">
+          <span class="brand-badge">C</span>
+          <div><b>协作空间 CoSpace</b><small>文档知识 · 任务协作 · 团队社区</small></div>
+        </div>
+        <h2>一个空间，多个团队，<br>各自独立又彼此协作。</h2>
+        <ul class="auth-points">
+          <li><i>▤</i><div><b>知识库与在线文档</b><span>目录树 · 版本历史 · 回收站</span></div></li>
+          <li><i>☑</i><div><b>项目与任务协作</b><span>团队 1..N 项目，任务按项目隔离</span></div></li>
+          <li><i>✉</i><div><b>多人群组即时通讯</b><span>群管理 · 已读未读 · 语音视频通话</span></div></li>
+          <li><i>♙</i><div><b>团队与权限</b><span>创建者 / 管理员 / 成员，跨团队互不干扰</span></div></li>
+        </ul>
+        <div class="auth-demo">
+          <div class="auth-demo-title">演示账号 · 点击一键填充（密码均为 123456）</div>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" data-acc="memberA"><b>memberA</b><span>超级管理员 · 5 个团队</span></button>
+            <button type="button" class="demo-chip" data-acc="zhaoyun"><b>zhaoyun</b><span>星火产品组创建者</span></button>
+            <button type="button" class="demo-chip" data-acc="hejing"><b>hejing</b><span>项目管理员</span></button>
+            <button type="button" class="demo-chip" data-acc="memberB"><b>memberB</b><span>普通用户</span></button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="auth-main">
+        <div class="auth-mobile-brand"><span class="brand-badge sm">C</span><b>协作空间 CoSpace</b></div>
+        <div class="auth-tabs">
+          <button type="button" id="tab-login" class="auth-tab active">登录</button>
+          <button type="button" id="tab-register" class="auth-tab">注册</button>
+        </div>
+
+        <!-- 登录 -->
+        <form id="login-form" class="login-form" autocomplete="off" novalidate>
+          <label for="login-account">账号</label>
+          <input id="login-account" type="text" placeholder="请输入登录账号，如 memberA" value="memberA" autocomplete="username">
+          <label for="login-password">密码</label>
+          <div class="pwd-wrap">
+            <input id="login-password" type="password" placeholder="请输入密码" value="123456" autocomplete="current-password">
+            <button type="button" class="pwd-eye" id="pwd-eye-login" data-target="login-password" title="显示 / 隐藏密码">显示</button>
+          </div>
+          <div id="login-error" class="form-error hidden"></div>
+          <button id="login-btn" type="submit" class="btn primary block">登 录</button>
+          <div class="auth-switch">还没有账号？<button type="button" class="link-btn" id="to-register">免费注册</button></div>
+        </form>
+
+        <!-- 注册（三步流程） -->
+        <div id="reg-form" class="login-form hidden">
+          <div class="steps">
+            <div class="step active" data-step="1"><i>1</i><span>基本信息</span></div>
+            <div class="step" data-step="2"><i>2</i><span>选择团队</span></div>
+            <div class="step" data-step="3"><i>3</i><span>完成</span></div>
+          </div>
+
+          <!-- 第 1 步：基本信息 -->
+          <div id="reg-step-1" class="reg-step">
+            <label for="reg-name">姓名</label>
+            <input id="reg-name" type="text" placeholder="你的姓名，例如：林夕" maxlength="20" autocomplete="off">
+            <div class="field-err hidden" id="err-name"></div>
+            <label for="reg-account">登录账号</label>
+            <input id="reg-account" type="text" placeholder="字母开头，3-20 位字母 / 数字 / 下划线" maxlength="20" autocomplete="off">
+            <div class="field-hint" id="hint-account">用于登录，注册后不可修改</div>
+            <label for="reg-password">密码</label>
+            <div class="pwd-wrap">
+              <input id="reg-password" type="password" placeholder="至少 6 位，建议字母 + 数字" maxlength="64" autocomplete="new-password">
+              <button type="button" class="pwd-eye" id="pwd-eye-reg" data-target="reg-password" title="显示 / 隐藏密码">显示</button>
+            </div>
+            <div class="pwd-meter"><div class="pwd-bars"><i id="pwd-bar-1"></i><i id="pwd-bar-2"></i><i id="pwd-bar-3"></i></div><span id="pwd-tip">密码强度</span></div>
+            <label for="reg-password2">确认密码</label>
+            <input id="reg-password2" type="password" placeholder="请再次输入密码" maxlength="64" autocomplete="new-password">
+            <div class="field-err hidden" id="err-password2"></div>
+            <div class="field-err hidden" id="err-step1"></div>
+            <button type="button" id="reg-next-1" class="btn primary block">下一步 · 选择团队</button>
+          </div>
+
+          <!-- 第 2 步：选择团队 -->
+          <div id="reg-step-2" class="reg-step hidden">
+            <div class="team-choices">
+              <label class="team-choice">
+                <input type="radio" name="reg-team-mode" value="create" checked>
+                <span class="tc-ico">＋</span>
+                <span class="tc-text"><b>创建我的团队</b><small>你将成为团队创建者，可管理团队、项目与成员</small></span>
+              </label>
+              <div class="choice-body" id="reg-team-create">
+                <input id="reg-team-name" type="text" placeholder="团队名称，例如：晨星设计组" maxlength="40">
+              </div>
+              <label class="team-choice">
+                <input type="radio" name="reg-team-mode" value="join">
+                <span class="tc-ico">⇢</span>
+                <span class="tc-text"><b>加入已有团队</b><small>输入创建者或管理员分享的 6 位邀请码</small></span>
+              </label>
+              <div class="choice-body hidden" id="reg-team-join">
+                <input id="reg-invite-code" type="text" placeholder="请输入 6 位团队邀请码" maxlength="6" style="text-transform:uppercase;letter-spacing:3px">
+              </div>
+              <label class="team-choice">
+                <input type="radio" name="reg-team-mode" value="none">
+                <span class="tc-ico">○</span>
+                <span class="tc-text"><b>暂不加入团队</b><small>先注册账号，稍后在「团队管理」中创建或加入团队</small></span>
+              </label>
+            </div>
+            <div class="field-err hidden" id="err-step2"></div>
+            <div class="row-btns">
+              <button type="button" id="reg-back-2" class="btn ghost">上一步</button>
+              <button type="button" id="reg-next-2" class="btn primary">创建账号</button>
+            </div>
+          </div>
+
+          <!-- 第 3 步：完成 -->
+          <div id="reg-step-3" class="reg-step hidden">
+            <div class="reg-done">
+              <div class="reg-ok">✓</div>
+              <h3>注册成功</h3>
+              <p class="muted">账号已创建并保存到服务器，下面是你当前的身份信息：</p>
+              <div id="reg-summary" class="reg-summary"></div>
+            </div>
+            <button type="button" id="reg-enter" class="btn primary block">进入协作空间</button>
+          </div>
+
+          <div class="auth-switch" id="reg-switch-login">已有账号？<button type="button" class="link-btn" id="to-login">返回登录</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="main-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-badge sm">C</span> <span class="sb-text">协作空间</span>
+        <button id="sb-toggle" class="sb-toggle" title="收起侧边栏（Ctrl+B）"><svg class="ic"><use href="#i-collapse"/></svg></button>
+      </div>
+      <div class="team-bar" id="team-bar">
+        <select id="team-select" class="team-select" title="切换团队"></select>
+        <button id="team-add-btn" class="team-add" title="新建团队">＋</button>
+      </div>
+      <nav class="nav">
+        <div class="nav-group">工作空间</div>
+        <a class="nav-item active" data-page="dashboard"><i><svg class="ic"><use href="#i-dash"/></svg></i><span class="sb-text">工作台</span></a>
+        <a class="nav-item" data-page="docs"><i><svg class="ic"><use href="#i-doc"/></svg></i><span class="sb-text">文档知识</span></a>
+        <a class="nav-item" data-page="tasks"><i><svg class="ic"><use href="#i-task"/></svg></i><span class="sb-text">任务协作</span></a>
+        <a class="nav-item" data-page="chat"><i><svg class="ic"><use href="#i-chat"/></svg></i><span class="sb-text">即时通讯</span> <span id="chat-badge" class="badge">0</span></a>
+        <a class="nav-item" data-page="circles"><i><svg class="ic"><use href="#i-circle"/></svg></i><span class="sb-text">团队社区</span></a>
+        <div class="nav-group">管理</div>
+        <a class="nav-item" data-page="teams"><i><svg class="ic"><use href="#i-users"/></svg></i><span class="sb-text">团队管理</span></a>
+        <a class="nav-item" data-page="members"><i><svg class="ic"><use href="#i-users"/></svg></i><span class="sb-text">成员管理</span></a>
+        <a class="nav-item" data-page="recycle"><i><svg class="ic"><use href="#i-trash"/></svg></i><span class="sb-text">回收站</span></a>
+        <a class="nav-item" data-page="system"><i><svg class="ic"><use href="#i-system"/></svg></i><span class="sb-text">超管控制台</span></a>
+        <a class="nav-item" data-page="notifications"><i><svg class="ic"><use href="#i-bell"/></svg></i><span class="sb-text">通知中心</span> <span id="nav-badge" class="badge">0</span></a>
+        <div class="nav-group">偏好</div>
+        <a class="nav-item" data-page="settings"><i><svg class="ic"><use href="#i-settings"/></svg></i><span class="sb-text">设置</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="user-mini" class="user-mini" title="查看个人主页"></div>
+        <button id="logout-btn" class="btn ghost sm block sb-text">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="search-box"><svg class="ic sm"><use href="#i-search"/></svg><input id="global-search" placeholder="搜索文档（含正文）、任务、动态、消息..."></div>
+        <div class="topbar-right">
+          <div class="theme-wrap">
+            <button id="theme-btn" class="icon-btn" title="切换主题">◐</button>
+            <div id="theme-menu" class="theme-menu hidden"></div>
+          </div>
+          <span id="role-tag" class="role-tag"></span>
+          <div class="avatar avatar-btn" id="top-avatar" title="个人主页"></div>
+        </div>
+      </header>
+      <div id="page-container" class="page-container"></div>
+    </main>
+  </div>
+
+  <!-- 模态框 -->
+  <div id="modal-mask" class="modal-mask hidden">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modal-title">标题</h3><button id="modal-close" class="icon-btn">×</button></div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-foot"><button id="modal-cancel" class="btn ghost">取消</button><button id="modal-ok" class="btn primary">确定</button></div>
+    </div>
+  </div>
+
+  <!-- 模块悬停预览 -->
+  <div id="hover-preview" class="hover-preview hidden"></div>
+  <!-- 图片查看 -->
+  <div id="lightbox" class="lightbox hidden"><img id="lightbox-img" src=""></div>
+  <!-- 加载遮罩 -->
+  <div id="loading" class="loading-mask hidden"><div class="spinner"></div><span>加载中...</span></div>
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="js/data.js?v=20261219b"></script>
+<script src="js/markdown.js"></script>
+<script src="js/rtc.js?v=20261219b"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

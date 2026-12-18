@@ -1,0 +1,7 @@
+.page-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:20rpx; }
+.h-title { font-size:36rpx; font-weight:600; }
+.h-sub { color:#6b7688; font-size:24rpx; margin-top:6rpx; }
+.kb-bar { white-space:nowrap; margin-bottom:12rpx; }
+.kb-bar .chip { display:inline-block; margin-right:12rpx; }
+.overdue-item { border-left:6rpx solid #e5484d; padding-left:12rpx; }
+.overdue-text { color:#e5484d !important; }

@@ -1,0 +1,71 @@
+<view class="page">
+  <view wx:if="{{!user}}" class="card login-card">
+    <view class="login-logo">C</view>
+    <view class="login-title">协作空间 CoSpace</view>
+    <view class="login-sub">文档 · 任务 · 社区 三合一协作平台</view>
+    <view class="auth-seg">
+      <view class="seg-item {{mode==='login'?'on':''}}" data-m="login" bindtap="setMode">登录</view>
+      <view class="seg-item {{mode==='register'?'on':''}}" data-m="register" bindtap="setMode">注册</view>
+    </view>
+    <block wx:if="{{mode==='login'}}">
+      <view class="field-label">账号</view>
+      <input class="field-input" placeholder="memberA / memberB" value="{{account}}" bindinput="onAccount" />
+      <view class="field-label">密码</view>
+      <input class="field-input" password placeholder="演示密码 123456" value="{{password}}" bindinput="onPassword" />
+      <view class="demo-acc-row">
+        <text class="demo-acc" data-acc="memberA" bindtap="fillDemo">超级管理员 memberA</text>
+        <text class="demo-acc" data-acc="zhaoyun" bindtap="fillDemo">团队创建者 zhaoyun</text>
+        <text class="demo-acc" data-acc="memberB" bindtap="fillDemo">普通用户 memberB</text>
+      </view>
+      <view wx:if="{{formMsg}}" class="form-msg">{{formMsg}}</view>
+      <button class="btn-primary login-btn" bindtap="doLogin">登 录</button>
+      <view class="hint">演示账号密码均为 123456；点击上方标签可一键填充<br/>数据来自统一后端，请先启动后端服务</view>
+    </block>
+    <block wx:else>
+      <view class="field-label">姓名</view>
+      <input class="field-input" placeholder="你的姓名（2-20 个字符）" maxlength="20" value="{{regName}}" bindinput="onRegName" />
+      <view class="field-label">登录账号</view>
+      <input class="field-input" placeholder="字母开头，3-20 位字母/数字/下划线" maxlength="20" value="{{regAccount}}" bindinput="onRegAccount" />
+      <view class="field-label">密码</view>
+      <input class="field-input" password placeholder="至少 6 位，建议字母 + 数字" maxlength="64" value="{{regPassword}}" bindinput="onRegPassword" />
+      <view class="field-label">确认密码</view>
+      <input class="field-input" password placeholder="请再次输入密码" maxlength="64" value="{{regPassword2}}" bindinput="onRegPassword2" />
+      <view class="field-label">创建团队（选填）</view>
+      <input class="field-input" placeholder="填写团队名即成为团队创建者，留空则暂不加入团队" maxlength="40" value="{{regTeam}}" bindinput="onRegTeam" />
+      <view wx:if="{{formMsg}}" class="form-msg">{{formMsg}}</view>
+      <button class="btn-primary login-btn" bindtap="doRegister">注册并登录</button>
+      <view class="hint">注册后会生成普通用户账号；填写团队名即创建团队并成为创建者，已有团队可请创建者/管理员在「团队与项目成员」页按账号添加你</view>
+    </block>
+  </view>
+
+  <view wx:else>
+    <view class="hero">
+      <view class="avatar lg" style="background:{{user.color}}">{{user.letter}}</view>
+      <view class="uinfo"><text class="uname">{{user.name}}</text><text class="urole">{{user.role==='super'?'超级管理员':'普通用户'}} · {{teamName || '未加入团队'}} · {{user.title || '团队成员'}}</text></view>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-item"><text class="stat-num">{{stats.docs}}</text><text class="stat-label">我的文档</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#f0a020">{{stats.totalTasks}}</text><text class="stat-label">我的任务</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#1aa874">{{stats.doneTasks}}</text><text class="stat-label">已完成</text></view>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-item"><text class="stat-num" style="color:#1aa874">{{stats.posts}}</text><text class="stat-label">我的动态</text></view>
+      <view class="stat-item"><text class="stat-num">{{stats.comments}}</text><text class="stat-label">我的评论</text></view>
+      <view class="stat-item"><text class="stat-num" style="color:#e5484d">{{stats.likesReceived}}</text><text class="stat-label">获赞</text></view>
+    </view>
+    <view class="card">
+      <view class="info-row"><text>账号</text><text class="muted">{{user.account}}</text></view>
+      <view class="info-row"><text>身份</text><text class="muted">{{user.role==='super'?'超级管理员（全站唯一）':(canManageTeam?'普通用户 · 团队管理员':'普通用户')}}</text></view>
+      <view class="info-row"><text>当前团队</text><text class="muted">{{teamName || '未加入团队'}}</text></view>
+      <view class="info-row"><text>岗位</text><text class="muted">{{user.title || '未填写'}}</text></view>
+      <view class="info-row"><text>数据来源</text><text class="muted">统一后端 · 数据共通</text></view>
+    </view>
+    <view class="card entry-card">
+      <view class="entry-row" bindtap="goChats"><text>✉ 即时通讯</text><text class="arrow">›</text></view>
+      <view class="entry-row" catchtap="goNotifications"><text>♢ 通知中心</text><text class="arrow">›</text></view>
+      <view class="entry-row" catchtap="goMembers"><text>♙ 团队与项目成员</text><text class="arrow">›</text></view>
+      <view wx:if="{{isSuper}}" class="entry-row" catchtap="goAdmin"><text>⚙ 超管控制台</text><text class="arrow">›</text></view>
+    </view>
+    <button class="btn-danger logout" bindtap="doLogout">退出登录</button>
+  </view>
+</view>

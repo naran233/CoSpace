@@ -1,0 +1,11 @@
+.editor-card { padding:24rpx; }
+.title-input { font-size:34rpx; font-weight:600; padding:16rpx 0; border-bottom:2rpx solid #e5e9f0; }
+.meta-row { display:flex; gap:12rpx; align-items:center; margin-top:16rpx; }
+.picker-btn { background:#f0f3f9; color:#3b6ef5; border-radius:10rpx; padding:14rpx 16rpx; font-size:24rpx; white-space:nowrap; }
+.tags-input { flex:1; background:#f5f7fb; border-radius:10rpx; padding:14rpx 16rpx; font-size:24rpx; }
+.toolbar { display:flex; gap:10rpx; flex-wrap:wrap; padding:10rpx 0 14rpx; border-bottom:2rpx solid #eef1f6; }
+.tool-btn { padding:10rpx 18rpx; background:#f4f7ff; color:#3b6ef5; border-radius:10rpx; font-size:23rpx; }
+.edit-pane { max-height:520rpx; }
+.content-input { width:100%; min-height:380rpx; font-size:28rpx; line-height:1.7; padding:16rpx 0; }
+.preview-pane { max-height:640rpx; min-height:200rpx; margin-top:16rpx; padding:20rpx; background:#fff; border:2rpx solid #e9eef7; border-radius:12rpx; font-size:27rpx; line-height:1.7; }
+.btn-row { display:flex; gap:16rpx; margin-top:20rpx; }

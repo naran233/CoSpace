@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="page-head">
+    <view><view class="h-title">团队社区</view><view class="h-sub">圈子 · 话题 · 图片 · @提醒</view></view>
+    <button class="btn-primary" size="mini" bindtap="newPost">＋ 发布</button>
+  </view>
+  <scroll-view scroll-x class="kb-bar">
+    <view wx:for="{{circles}}" wx:key="circle_id" class="chip {{item.circle_id===activeCircle?'active':''}}" data-id="{{item.circle_id}}" bindtap="switchCircle">{{item.name}}</view>
+  </scroll-view>
+  <scroll-view scroll-x class="kb-bar">
+    <view class="chip {{activeTopic==='all'?'active':''}}" data-t="all" bindtap="setTopic">所有话题</view>
+    <view wx:for="{{topics}}" wx:key="*this" class="chip {{activeTopic===item?'active':''}}" data-t="{{item}}" bindtap="setTopic">{{item}}</view>
+  </scroll-view>
+  <view wx:if="{{posts.length===0}}" class="card empty">该圈子暂无动态</view>
+  <view wx:for="{{posts}}" wx:key="post_id" class="card post">
+    <view class="row"><view class="avatar" style="background:#3b6ef5">{{item.letter}}</view>
+      <view class="grow" style="margin-left:16rpx"><text class="item-title">{{item.who}}</text>
+      <view class="item-meta">{{item.time}} · {{item.topic}}</view></view></view>
+    <view class="post-body">{{item.content}}</view>
+    <view wx:if="{{item.images.length}}" class="img-row">
+      <image wx:for="{{item.images}}" wx:for-item="img" wx:key="*this" src="{{img}}" mode="aspectFill" data-url="{{img}}" bindtap="preview" class="post-img"></image>
+    </view>
+    <view class="post-actions">
+      <text class="{{item.liked?'on':''}}" data-id="{{item.post_id}}" bindtap="like">{{item.liked?'❤️':'🤍'}} {{item.likeCount}}</text>
+      <text data-id="{{item.post_id}}" bindtap="comment">💬 {{item.comments.length}}</text>
+    </view>
+    <view wx:for="{{item.comments}}" wx:key="comment_id" wx:for-item="c" class="comment"><text class="cname">{{c.who}}：</text>{{c.content}}</view>
+  </view>
+</view>
